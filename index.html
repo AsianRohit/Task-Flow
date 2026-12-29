@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0d1e">
+    <title>TaskFlow | Your Productivity Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <main class="app-container">
+
+        <!-- HEADER -->
+        <header class="header">
+            <div class="brand">
+                <div class="brand-icon">✦</div>
+                <div>
+                    <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+                    <h1>Task<span>Flow</span></h1>
+                    <p class="subtitle">Make today count. One task at a time.</p>
+                </div>
+            </div>
+
+            <div class="date-box">
+                <span class="date-icon">◷</span>
+                <div>
+                    <small>TODAY</small>
+                    <strong id="currentDate">Loading...</strong>
+                </div>
+            </div>
+        </header>
+
+        <!-- WELCOME -->
+        <section class="welcome-section">
+            <div>
+                <p class="welcome-label">YOUR PRODUCTIVITY DASHBOARD</p>
+                <h2>Let's get things <span>done.</span></h2>
+                <p class="welcome-text">Organize your priorities and turn plans into progress.</p>
+            </div>
+            <div class="welcome-decoration">✧</div>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <article class="stat-card total-card">
+                <div class="stat-top">
+                    <span>Total Tasks</span>
+                    <span class="stat-icon">▤</span>
+                </div>
+                <h2 id="totalTasks">0</h2>
+                <p>Tasks in your workspace</p>
+                <div class="stat-line"></div>
+            </article>
+
+            <article class="stat-card completed-card">
+                <div class="stat-top">
+                    <span>Completed</span>
+                    <span class="stat-icon">✓</span>
+                </div>
+                <h2 id="completedTasks">0</h2>
+                <p>Successfully finished</p>
+                <div class="stat-line"></div>
+            </article>
+
+            <article class="stat-card pending-card">
+                <div class="stat-top">
+                    <span>Pending</span>
+                    <span class="stat-icon">◷</span>
+                </div>
+                <h2 id="pendingTasks">0</h2>
+                <p>Waiting for your action</p>
+                <div class="stat-line"></div>
+            </article>
+
+            <article class="stat-card progress-card-stat">
+                <div class="stat-top">
+                    <span>Progress</span>
+                    <span class="stat-icon">↗</span>
+                </div>
+                <h2 id="progress">0%</h2>
+                <p>Your productivity score</p>
+                <div class="stat-line"></div>
+            </article>
+
+        </section>
+
+        <!-- PROGRESS -->
+        <section class="progress-panel">
+            <div class="progress-header">
+                <div>
+                    <p class="panel-label">YOUR DAILY PERFORMANCE</p>
+                    <h3>Completion Overview</h3>
+                </div>
+                <span id="progressLabel">0% completed</span>
+            </div>
+
+            <div class="progress-track">
+                <div id="progressBar" class="progress-fill"></div>
+            </div>
+
+            <div class="progress-footer">
+                <span>Keep pushing forward!</span>
+                <span id="progressCount">0 / 0 tasks</span>
+            </div>
+        </section>
+
+        <!-- TASK MANAGER -->
+        <section class="main-panel">
+
+            <div class="section-heading">
+                <div>
+                    <p class="panel-label">STAY ORGANIZED</p>
+                    <h2>My Tasks <span class="heading-sparkle">✦</span></h2>
+                    <p class="section-description">Everything you need to accomplish, in one place.</p>
+                </div>
+
+                <span class="task-count" id="taskCount">0 tasks</span>
+            </div>
+
+            <!-- ADD TASK FORM -->
+            <form id="taskForm" class="task-form">
+
+                <div class="input-group task-name-group">
+                    <label for="taskInput">TASK NAME</label>
+                    <input
+                        type="text"
+                        id="taskInput"
+                        placeholder="What needs to get done?"
+                        maxlength="120"
+                        autocomplete="off"
+                        required
+                    >
+                </div>
+
+                <div class="input-group priority-group">
+                    <label for="priority">PRIORITY</label>
+                    <select id="priority">
+                        <option value="low">Low Priority</option>
+                        <option value="medium" selected>Medium Priority</option>
+                        <option value="high">High Priority</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="submitButton" class="add-btn">
+                    <span>＋</span> Add Task
+                </button>
+
+            </form>
+
+            <!-- SEARCH AND FILTER -->
+            <div class="toolbar">
+
+                <div class="search-box">
+                    <span class="search-icon">⌕</span>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search your tasks..."
+                    >
+                    <kbd>⌘ K</kbd>
+                </div>
+
+                <div class="filter-buttons">
+                    <button type="button" class="filter-btn active" data-filter="all">
+                        All Tasks
+                    </button>
+                    <button type="button" class="filter-btn" data-filter="pending">
+                        Pending
+                    </button>
+                    <button type="button" class="filter-btn" data-filter="completed">
+                        Completed
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- TASK LIST -->
+            <div id="taskList" class="task-list"></div>
+
+            <!-- FOOTER ACTION -->
+            <div class="list-footer">
+                <span>✦ Stay consistent. Stay productive.</span>
+                <button type="button" id="clearCompletedBtn" class="clear-btn">
+                    Clear completed tasks
+                </button>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            <p>Crafted with <span>♥</span> using HTML, CSS & JavaScript</p>
+            <p class="footer-subtitle">TASKFLOW · YOUR PRODUCTIVITY PARTNER</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
