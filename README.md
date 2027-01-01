@@ -353,7 +353,7 @@ the key `tasks`.
 ## Current Scope
 
 TaskFlow is a **frontend-only application**. It demonstrates client-side
-task management and browser-based persistence.
+task management and browser-based persistence
 
 It currently does not provide:
 
